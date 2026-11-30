@@ -4,5 +4,5 @@ import react from '@vitejs/plugin-react'
 
 export default defineConfig({
   plugins: [react()],
-  base: '/web-programming-202537254-/week13_2/course-catalog/'
+base: '/web-programming-202537254-/week13_2/course-catalog/dist/'
 })
