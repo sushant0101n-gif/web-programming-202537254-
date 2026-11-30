@@ -131,6 +131,10 @@
       ["Skill Checklist with Counter", "week13_1/skill-checklist-with-counter/dist/index.html"]
     ]},
 
+{ week: 13, title: "Week 13 · Part 2", code: "13B", files: [
+  ["Course Catalog", "week13_2/course-catalog/dist/index.html"]
+]},
+
     // Separate personal projects section
     {
       week: "extra",
