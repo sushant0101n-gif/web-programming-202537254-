@@ -1,0 +1,201 @@
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: #f4f6f9;
+  color: #222;
+}
+
+/* Navbar */
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 40px;
+  background-color: #1e293b;
+  color: white;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+nav h2 {
+  margin: 0;
+}
+
+nav div {
+  display: flex;
+  gap: 25px;
+}
+
+nav a {
+  color: #cbd5e1;
+  text-decoration: none;
+  font-size: 16px;
+}
+
+nav a.active {
+  color: #38bdf8;
+  font-weight: bold;
+}
+
+/* Page content */
+#root > div,
+main {
+  padding: 35px 40px;
+}
+
+h1 {
+  color: #1e293b;
+}
+
+/* Course cards */
+.course-card {
+  background-color: white;
+  padding: 20px;
+  margin: 15px 0;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.course-card a,
+a {
+  color: #0284c7;
+  text-decoration: none;
+}
+
+.course-card a:hover,
+a:hover {
+  text-decoration: underline;
+}
+
+/* Home Page */
+.home-page {
+  text-align: center;
+  padding: 100px 20px;
+}
+
+.home-page h1 {
+  font-size: 42px;
+  margin-bottom: 15px;
+}
+
+.home-page p {
+  font-size: 18px;
+  color: #64748b;
+  margin-bottom: 30px;
+}
+
+.home-links {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+.home-links a {
+  background-color: #0284c7;
+  color: white;
+  padding: 12px 24px;
+  border-radius: 8px;
+  text-decoration: none;
+}
+
+.home-links a:hover {
+  background-color: #0369a1;
+}
+
+/* Course Detail Page */
+.detail-page {
+  max-width: 750px;
+  margin: 50px auto;
+  padding: 20px;
+}
+
+.detail-card {
+  background-color: white;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+}
+
+.detail-card h2 {
+  margin-top: 0;
+  color: #0284c7;
+}
+
+.detail-card p {
+  font-size: 17px;
+  margin: 18px 0;
+}
+
+.detail-card a {
+  display: inline-block;
+  margin-top: 15px;
+}
+
+/* About Page */
+.about-page {
+  max-width: 850px;
+  margin: 60px auto;
+  padding: 30px;
+  background-color: white;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+}
+
+.about-page h1 {
+  color: #0284c7;
+  margin-bottom: 25px;
+}
+
+.about-page h2 {
+  margin-top: 35px;
+  color: #1e293b;
+}
+
+.about-page p {
+  color: #64748b;
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+/* 404 Page */
+.not-found {
+  text-align: center;
+  padding: 100px 20px;
+}
+
+.not-found h1 {
+  font-size: 100px;
+  color: #0284c7;
+  margin: 0;
+}
+
+.not-found h2 {
+  font-size: 28px;
+}
+
+.not-found p {
+  color: #64748b;
+  font-size: 17px;
+  margin-bottom: 30px;
+}
+
+.not-found a {
+  display: inline-block;
+  background-color: #0284c7;
+  color: white;
+  padding: 12px 24px;
+  border-radius: 8px;
+  text-decoration: none;
+}
+
+.not-found a:hover {
+  background-color: #0369a1;
+}
