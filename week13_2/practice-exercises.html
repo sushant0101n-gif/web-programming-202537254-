@@ -1,0 +1,226 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Week 13 - React Router Practice Exercises</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #101827;
+            color: white;
+            line-height: 1.7;
+            padding: 30px 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        header h1 {
+            color: #38bdf8;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            color: #cbd5e1;
+        }
+
+        .exercise {
+            background-color: #17243a;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-radius: 12px;
+            border: 1px solid #334155;
+        }
+
+        .exercise h2 {
+            color: #38bdf8;
+            margin-bottom: 15px;
+        }
+
+        .question {
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .answer {
+            color: #e2e8f0;
+        }
+
+        code {
+            color: #7dd3fc;
+        }
+
+        pre {
+            background-color: #0b1220;
+            padding: 18px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 15px 0;
+        }
+
+        pre code {
+            color: #bae6fd;
+        }
+
+        .note {
+            color: #94a3b8;
+            font-style: italic;
+            margin-top: 12px;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 25px;
+            color: #38bdf8;
+            text-decoration: none;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        footer {
+            text-align: center;
+            color: #94a3b8;
+            margin-top: 35px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+
+        <a href="../index.html" class="back-link">← Back to Assignments</a>
+
+        <header>
+            <h1>Week 13 - React Router Practice Exercises</h1>
+            <p>Web Programming | Sushant Neupane</p>
+        </header>
+
+        <section class="exercise">
+            <h2>Exercise 1</h2>
+
+            <p class="question">
+                What does &lt;Link to="/profile"&gt; do differently
+                from &lt;a href="/profile"&gt; in a React SPA?
+            </p>
+
+            <div class="answer">
+                <p>
+                    <strong>&lt;Link&gt;</strong> uses React Router to
+                    navigate between pages without reloading the entire
+                    browser page. It updates the URL and renders the
+                    matched component while preserving the React
+                    application state.
+                </p>
+
+                <p>
+                    <strong>&lt;a href&gt;</strong> performs a normal
+                    browser navigation. It requests the page again and
+                    reloads the entire application, which can cause
+                    React state to be lost.
+                </p>
+            </div>
+        </section>
+
+        <section class="exercise">
+            <h2>Exercise 2</h2>
+
+            <p class="question">
+                You have a route
+                /products/:productId/reviews/:reviewId.
+                Write the useParams call to read both parameters.
+            </p>
+
+            <div class="answer">
+                <pre><code>import { useParams } from "react-router-dom";
+
+function ReviewDetail() {
+    const { productId, reviewId } = useParams();
+
+    return (
+        &lt;h2&gt;
+            Review {reviewId} for Product {productId}
+        &lt;/h2&gt;
+    );
+}</code></pre>
+
+                <p class="note">
+                    Note: useParams() returns route parameters as strings.
+                    Use Number(productId) if a number is needed.
+                </p>
+            </div>
+        </section>
+
+        <section class="exercise">
+            <h2>Exercise 3</h2>
+
+            <p class="question">
+                After a form submission succeeds, you want to redirect
+                the user to /success and prevent them from going back
+                to the form with the browser back button. What navigation
+                call do you make?
+            </p>
+
+            <div class="answer">
+                <pre><code>const navigate = useNavigate();
+
+// After successful form submission:
+navigate("/success", { replace: true });</code></pre>
+
+                <p>
+                    The replace: true option replaces the current
+                    history entry instead of adding a new one.
+                    This means pressing the Back button skips the
+                    form page.
+                </p>
+            </div>
+        </section>
+
+        <section class="exercise">
+            <h2>Exercise 4</h2>
+
+            <p class="question">
+                What is the purpose of the &lt;Outlet /&gt; component,
+                and where does it go?
+            </p>
+
+            <div class="answer">
+                <p>
+                    &lt;Outlet /&gt; is a placeholder used in a parent
+                    layout component. It displays the matched child
+                    route component.
+                </p>
+
+                <p>
+                    It is placed inside the layout component, usually
+                    between the navigation bar and footer. When a child
+                    route matches the URL, its component appears where
+                    &lt;Outlet /&gt; is placed.
+                </p>
+            </div>
+        </section>
+
+        <footer>
+            <p>© 2026 Sushant Neupane | Web Programming</p>
+        </footer>
+
+    </div>
+</body>
+</html>

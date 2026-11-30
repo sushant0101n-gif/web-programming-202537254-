@@ -136,10 +136,10 @@
     code: "13B",
     files: [
         ["Course Catalog", "week13_2/course-catalog/dist/"],
-        ["React Router Portfolio", "https://sushant0101n-gif.github.io/portfolio/react-portfolio/dist/"]
+        ["React Router Portfolio", "https://sushant0101n-gif.github.io/portfolio/react-portfolio/dist/"],
+        ["React Router Practice Exercises", "week13_2/practice-exercises.html"]
     ]
 },
-
     // Separate personal projects section
     {
       week: "extra",
