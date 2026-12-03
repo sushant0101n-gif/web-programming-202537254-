@@ -1,0 +1,449 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GitHub Repository Explorer</title>
+
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <style>
+       
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 40px 20px;
+    font-family: Arial, sans-serif;
+    background: #0d1117;
+    color: #e6edf3;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+    background: #161b22;
+    padding: 35px;
+    border-radius: 16px;
+    border: 1px solid #30363d;
+}
+
+h1 {
+    text-align: center;
+    color: #58a6ff;
+    font-size: 32px;
+}
+
+.container > p {
+    text-align: center;
+    color: #8b949e;
+}
+
+input, select {
+    padding: 13px;
+    border: 1px solid #30363d;
+    border-radius: 8px;
+    background: #0d1117;
+    color: white;
+    font-size: 15px;
+}
+
+input {
+    width: 75%;
+}
+
+button {
+    padding: 13px 20px;
+    background: #238636;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:hover {
+    background: #2ea043;
+}
+
+.repo-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.repo-card {
+    background: #0d1117;
+    padding: 22px;
+    border: 1px solid #30363d;
+    border-radius: 12px;
+    transition: 0.2s;
+}
+
+.repo-card:hover {
+    border-color: #58a6ff;
+    transform: translateY(-4px);
+}
+
+.repo-card h2 {
+    color: #58a6ff;
+    font-size: 20px;
+    overflow-wrap: anywhere;
+}
+
+.repo-card p {
+    color: #8b949e;
+    line-height: 1.6;
+}
+
+.repo-card a {
+    display: inline-block;
+    margin-top: 10px;
+    color: #58a6ff;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.repo-card a:hover {
+    text-decoration: underline;
+}
+
+.error {
+    color: #ff7b72;
+    background: #3d1717;
+    padding: 12px;
+    border-radius: 8px;
+    margin-top: 15px;
+}
+
+.loading {
+    text-align: center;
+    color: #58a6ff;
+    padding: 20px;
+}
+
+@media (max-width: 600px) {
+    .container {
+        padding: 20px;
+    }
+
+    input {
+        width: 100%;
+        margin-bottom: 10px;
+    }
+
+    button {
+        width: 100%;
+    }
+}
+.filter {
+    margin-top: 25px;
+}
+
+.filter select {
+    min-width: 200px;
+    cursor: pointer;
+}
+.profile {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    background: #0d1117;
+    border: 1px solid #30363d;
+    border-radius: 12px;
+    padding: 25px;
+    margin-top: 30px;
+}
+
+.profile img {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    border: 3px solid #58a6ff;
+}
+
+.profile h2 {
+    color: #58a6ff;
+    margin-bottom: 5px;
+}
+
+.profile p {
+    color: #8b949e;
+}
+
+.profile a {
+    color: #58a6ff;
+    text-decoration: none;
+}
+
+@media (max-width: 600px) {
+    .profile {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.stat-card {
+    background: #0d1117;
+    border: 1px solid #30363d;
+    border-radius: 12px;
+    padding: 22px;
+    text-align: center;
+}
+
+.stat-card h2 {
+    color: #58a6ff;
+    font-size: 30px;
+    margin: 0 0 10px;
+}
+
+.stat-card p {
+    color: #8b949e;
+    margin: 0;
+}
+
+@media (max-width: 600px) {
+    .stats {
+        grid-template-columns: 1fr;
+    }
+}
+.loading {
+    text-align: center;
+    padding: 25px;
+    color: #58a6ff;
+}
+
+.spinner {
+    width: 35px;
+    height: 35px;
+    border: 4px solid #30363d;
+    border-top: 4px solid #58a6ff;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 0 auto 12px;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+.empty-message {
+    text-align: center;
+    color: #8b949e;
+    padding: 30px;
+    background: #0d1117;
+    border: 1px solid #30363d;
+    border-radius: 12px;
+}
+    </style>
+</head>
+
+<body>
+
+    <div id="root"></div>
+
+    <script type="text/babel">
+const { useState, useEffect } = React;
+
+function App() {
+    const [username, setUsername] = useState("");
+const [repositories, setRepositories] = useState([]);
+const [loading, setLoading] = useState(false);
+const [error, setError] = useState("");
+const [selectedLanguage, setSelectedLanguage] = useState("All");
+const [profile, setProfile] = useState(null);
+    async function handleSearch() {
+    if (username.trim() === "") {
+        setError("Please enter a GitHub username.");
+        return;
+    }
+
+    setLoading(true);
+    setError("");
+    setRepositories([]);
+    setProfile(null);
+    setSelectedLanguage("All");
+
+    try {
+        const profileResponse = await fetch(
+    `https://api.github.com/users/${username}`
+);
+
+if (!profileResponse.ok) {
+    if (profileResponse.status === 404) {
+        throw new Error("GitHub user not found!");
+    }
+
+    throw new Error("Failed to fetch GitHub profile.");
+}
+
+const profileData = await profileResponse.json();
+setProfile(profileData);
+        const response = await fetch(
+            `https://api.github.com/users/${username}/repos?sort=updated&per_page=100`
+        );
+
+        if (!response.ok) {
+            if (response.status === 404) {
+                throw new Error("GitHub user not found!");
+            }
+
+            throw new Error("Failed to fetch repositories.");
+        }
+
+        const data = await response.json();
+        setRepositories(data);
+
+    } catch (err) {
+        setError(err.message);
+
+    } finally {
+        setLoading(false);
+    }
+}
+const languages = [
+    ...new Set(
+        repositories
+            .map((repo) => repo.language)
+            .filter((language) => language !== null)
+    )
+];
+const totalRepositories = repositories.length;
+
+const totalStars = repositories.reduce(
+    (total, repo) => total + repo.stargazers_count,
+    0
+);
+
+const totalLanguages = languages.length;
+const filteredRepositories =
+    selectedLanguage === "All"
+        ? repositories
+        : repositories.filter(
+            (repo) => repo.language === selectedLanguage
+        );
+return (
+        <div className="container">
+            <h1>GitHub Repository Explorer</h1>
+
+            <p>Enter a GitHub username to explore their repositories.</p>
+
+            <input
+                type="text"
+                placeholder="Enter GitHub username"
+                value={username}
+                onChange={(e) => setUsername(e.target.value)}
+            />
+
+            <button onClick={handleSearch}>Search</button>
+            {profile && (
+    <div className="profile">
+        <img src={profile.avatar_url} alt="GitHub Avatar" />
+        <div>
+            <h2>{profile.name || profile.login}</h2>
+            <p>@{profile.login}</p>
+            <p>{profile.bio || "No bio available."}</p>
+            <p>
+                Followers: {profile.followers} |
+                Following: {profile.following} |
+                Public Repositories: {profile.public_repos}
+            </p>
+            <a href={profile.html_url} target="_blank">
+                View GitHub Profile
+            </a>
+        </div>
+    </div>
+)}
+           {loading && (
+    <div className="loading">
+        <div className="spinner"></div>
+        <p>Loading repositories...</p>
+    </div>
+)}
+
+{error && <p className="error">{error}</p>}
+<div className="filter">
+    <select
+        value={selectedLanguage}
+        onChange={(e) => setSelectedLanguage(e.target.value)}
+    >
+        <option value="All">All Languages</option>
+
+        {languages.map((language) => (
+            <option key={language} value={language}>
+                {language}
+            </option>
+        ))}
+    </select>
+</div>
+{repositories.length > 0 && (
+    <div className="stats">
+        <div className="stat-card">
+            <h2>{totalRepositories}</h2>
+            <p>Total Repositories</p>
+        </div>
+
+        <div className="stat-card">
+            <h2>{totalStars}</h2>
+            <p>Total Stars ⭐</p>
+        </div>
+
+        <div className="stat-card">
+            <h2>{totalLanguages}</h2>
+            <p>Programming Languages</p>
+        </div>
+    </div>
+)}
+<div className="repo-list">
+    {!loading && !error && profile && repositories.length === 0 && (
+    <p className="empty-message">
+        This user has no public repositories.
+    </p>
+)}
+    {!loading && repositories.length > 0 && filteredRepositories.length === 0 && (
+    <p>No repositories found for this language.</p>
+)}
+   {filteredRepositories.map((repo) => (
+        <div className="repo-card" key={repo.id}>
+            <h2>{repo.name}</h2>
+
+            <p>{repo.description || "No description available."}</p>
+
+            <p>⭐ Stars: {repo.stargazers_count}</p>
+
+            <p>Language: {repo.language || "Not specified"}</p>
+
+            <p>
+                Last Updated:{" "}
+                {new Date(repo.updated_at).toLocaleDateString()}
+            </p>
+
+            <a href={repo.html_url} target="_blank">
+                View Repository
+            </a>
+        </div>
+    ))}
+</div>
+        </div>
+    );
+}
+
+const root = ReactDOM.createRoot(document.getElementById("root"));
+root.render(<App />);
+    </script>
+
+</body>
+</html>
