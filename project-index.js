@@ -140,13 +140,14 @@
         ["React Router Practice Exercises", "week13_2/practice-exercises.html"]
     ]
 },
-   {
+  {
     week: 14,
     title: "Week 14_1",
     code: "14A",
     files: [
         ["GitHub-Powered Portfolio", "https://sushant0101n-gif.github.io/portfolio/react-portfolio/dist/"],
-        ["GitHub Repository Explorer", "week14_1/"]
+        ["GitHub Repository Explorer", "week14_1/"],
+        ["React Fetch API Exercises", "week14_1/fetch-api-exercises.html"]
     ]
 }, // Separate personal projects section
     {

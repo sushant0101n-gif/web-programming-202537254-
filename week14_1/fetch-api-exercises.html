@@ -1,0 +1,254 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>React Fetch API - Exercises</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 40px 20px;
+            font-family: Arial, sans-serif;
+            background: #0d1117;
+            color: #e6edf3;
+            line-height: 1.7;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        header h1 {
+            color: #58a6ff;
+            font-size: 34px;
+        }
+
+        header p {
+            color: #8b949e;
+        }
+
+        .exercise {
+            background: #161b22;
+            border: 1px solid #30363d;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 25px;
+        }
+
+        .exercise h2 {
+            color: #58a6ff;
+            margin-top: 0;
+        }
+
+        .answer {
+            background: #0d1117;
+            border-left: 4px solid #238636;
+            padding: 15px;
+            border-radius: 6px;
+            margin: 15px 0;
+        }
+
+        pre {
+            background: #010409;
+            border: 1px solid #30363d;
+            padding: 18px;
+            border-radius: 8px;
+            overflow-x: auto;
+            color: #e6edf3;
+            font-size: 14px;
+        }
+
+        code {
+            font-family: Consolas, monospace;
+        }
+
+        .highlight {
+            color: #58a6ff;
+            font-weight: bold;
+        }
+
+        footer {
+            text-align: center;
+            color: #8b949e;
+            margin-top: 40px;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 20px 12px;
+            }
+
+            header h1 {
+                font-size: 27px;
+            }
+
+            .exercise {
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+
+        <header>
+            <h1>React Fetch API</h1>
+            <p>Week 14_1 — Practice Exercises</p>
+            <p>React Hooks, Fetch API and Asynchronous JavaScript</p>
+        </header>
+
+        <section class="exercise">
+            <h2>Exercise 1 — Why can't useEffect itself be async?</h2>
+
+            <div class="answer">
+                An async function always returns a Promise. React expects
+                the useEffect callback to return either nothing or a cleanup
+                function. Therefore, making the effect callback async can
+                cause problems because React cannot use the returned
+                Promise as a cleanup function.
+            </div>
+
+            <p>The solution is to define an inner async function and call it
+            inside useEffect.</p>
+
+            <pre><code>useEffect(() => {
+    async function loadData() {
+        const response = await fetch(url);
+        const data = await response.json();
+        setData(data);
+    }
+
+    loadData();
+}, []);</code></pre>
+        </section>
+
+        <section class="exercise">
+            <h2>Exercise 2 — Fetch Post #1 from JSONPlaceholder</h2>
+
+            <p>This component fetches the first post when it mounts.
+            It displays the title, loading message or error message.</p>
+
+            <pre><code>function PostDetail() {
+    const [post, setPost] = useState(null);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState(null);
+
+    useEffect(() => {
+        const controller = new AbortController();
+
+        const load = async () => {
+            try {
+                const res = await fetch(
+                    'https://jsonplaceholder.typicode.com/posts/1',
+                    { signal: controller.signal }
+                );
+
+                if (!res.ok) {
+                    throw new Error(`HTTP ${res.status}`);
+                }
+
+                const data = await res.json();
+                setPost(data);
+
+            } catch (e) {
+                if (e.name !== 'AbortError') {
+                    setError(e.message);
+                }
+            } finally {
+                setLoading(false);
+            }
+        };
+
+        load();
+
+        return () => controller.abort();
+    }, []);
+
+    if (loading) return &lt;p&gt;Loading...&lt;/p&gt;;
+    if (error) return &lt;p&gt;Error: {error}&lt;/p&gt;;
+
+    return &lt;h2&gt;{post.title}&lt;/h2&gt;;
+}</code></pre>
+        </section>
+
+        <section class="exercise">
+            <h2>Exercise 3 — JSON.parse() vs response.json()</h2>
+
+            <div class="answer">
+                <p><span class="highlight">response.json()</span> is a
+                Fetch API method that reads the response body and parses
+                it as JSON. It returns a Promise.</p>
+
+                <p><span class="highlight">JSON.parse(text)</span> is a
+                synchronous JavaScript method that parses a JSON string
+                already stored in memory.</p>
+            </div>
+
+            <p><strong>JSON.parse() example:</strong></p>
+
+            <pre><code>const text = '{"name":"Sushant"}';
+const data = JSON.parse(text);
+
+console.log(data.name);</code></pre>
+
+            <p><strong>response.json() example:</strong></p>
+
+            <pre><code>const response = await fetch(url);
+const data = await response.json();
+
+console.log(data);</code></pre>
+
+            <p>In a Fetch workflow, response.json() is the simpler choice.</p>
+        </section>
+
+        <section class="exercise">
+            <h2>Exercise 4 — Check HTTP Status and Content-Type</h2>
+
+            <p>We can use the response status and headers to check
+            whether the server returned the expected data.</p>
+
+            <pre><code>const res = await fetch('/api/data');
+
+console.log(res.status);
+console.log(res.headers.get('content-type'));
+
+if (!res.ok) {
+    throw new Error(`HTTP error: ${res.status}`);
+}
+
+const data = await res.json();</code></pre>
+
+            <div class="answer">
+                <p><strong>res.status:</strong> Returns the HTTP status code,
+                such as 200, 404 or 500.</p>
+
+                <p><strong>content-type:</strong> Shows the type of data
+                returned by the server.</p>
+
+                <p><strong>res.ok:</strong> Returns true for successful
+                HTTP status codes from 200 to 299.</p>
+            </div>
+        </section>
+
+        <footer>
+            <p>React Fetch API — Week 14_1</p>
+        </footer>
+
+    </div>
+</body>
+</html></codeblock>
+
+
