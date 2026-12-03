@@ -140,7 +140,14 @@
         ["React Router Practice Exercises", "week13_2/practice-exercises.html"]
     ]
 },
-    // Separate personal projects section
+   {
+    week: 14,
+    title: "Week 14_1 · GitHub-Powered Portfolio",
+    code: "14A",
+    files: [
+        ["GitHub-Powered Portfolio", "https://sushant0101n-gif.github.io/portfolio/"]
+    ]
+}, // Separate personal projects section
     {
       week: "extra",
       title: "Personal Projects",
@@ -151,6 +158,8 @@
     }
   ];
 
+
+   
   weekList.replaceChildren();
 
   let total = 0;
