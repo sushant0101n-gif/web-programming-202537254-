@@ -142,10 +142,10 @@
 },
    {
     week: 14,
-    title: "Week 14_1 · GitHub-Powered Portfolio",
+    title: "Week 14_1",
     code: "14A",
     files: [
-        ["GitHub-Powered Portfolio", "https://sushant0101n-gif.github.io/portfolio/"]
+        ["GitHub-Powered Portfolio", "https://sushant0101n-gif.github.io/portfolio/react-portfolio/dist/"]
     ]
 }, // Separate personal projects section
     {
