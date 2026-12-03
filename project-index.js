@@ -142,7 +142,7 @@
 },
    {
     week: 14,
-    title: "Week 14_1",
+    title: "Week 14. part 1",
     code: "14A",
     files: [
         ["GitHub-Powered Portfolio", "https://sushant0101n-gif.github.io/portfolio/react-portfolio/dist/"]
