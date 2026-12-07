@@ -149,7 +149,20 @@
         ["GitHub Repository Explorer", "week14_1/"],
         ["React Fetch API Exercises", "week14_1/fetch-api-exercises.html"]
     ]
-}, // Separate personal projects section
+
+  },
+
+  {
+    week: 14,
+    title: "Week 14 · Part 2",
+    code: "14B",
+    files: [
+      ["Student Grade Calculator CLI", "https://github.com/sushant0101n-gif/web-programming-202537254-/tree/main/week14_2/student-grade-calculator"]
+    ]
+  },
+
+  // Separate personal projects section
+
     {
       week: "extra",
       title: "Personal Projects",
