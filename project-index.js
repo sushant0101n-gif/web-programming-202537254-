@@ -159,7 +159,7 @@
     files: [
         ["Node.js Server", "week14_2/node-server/index.html"],
         ["Student Grade Calculator", "week14_2/student-grade-calculator/index.html"],
-   ["Node.js Practice Exercises", "week14_2/practice-exercises/index.html"]
+   ["Node.js Practice Exercises", "week14_2/practice-exercises/index.html"],
    ["React Portfolio with Node.js", "https://sushant0101n-gif.github.io/portfolio/react-portfolio/dist/"]
    ]
     
