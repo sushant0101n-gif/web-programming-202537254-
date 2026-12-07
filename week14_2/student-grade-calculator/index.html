@@ -90,11 +90,14 @@
             margin-bottom: 28px;
         }
 
-        .info-card {
+        .info-card, .section {
             background: #17243a;
             border: 1px solid #293b55;
-            padding: 20px;
             border-radius: 12px;
+        }
+
+        .info-card {
+            padding: 20px;
         }
 
         .info-card small {
@@ -109,9 +112,6 @@
         }
 
         .section {
-            background: #17243a;
-            border: 1px solid #293b55;
-            border-radius: 12px;
             padding: 27px;
             margin-bottom: 23px;
         }
@@ -148,7 +148,7 @@
             font-family: Consolas, monospace;
         }
 
-        .highlight {
+        .highlight, .grade {
             color: #38bdf8;
             font-weight: bold;
         }
@@ -187,11 +187,6 @@
             background: #1d304b;
         }
 
-        .grade {
-            color: #38bdf8;
-            font-weight: bold;
-        }
-
         ul {
             padding-left: 22px;
             color: #c4cfdf;
@@ -201,21 +196,60 @@
             margin-bottom: 9px;
         }
 
-        .github-button {
+        .calculator input {
+            width: 100%;
+            padding: 12px;
+            margin: 7px 0 15px;
+            background: #0b1220;
+            border: 1px solid #304158;
+            border-radius: 7px;
+            color: white;
+            font-size: 15px;
+        }
+
+        .calculator label {
+            color: #c4cfdf;
+        }
+
+        .calculator button, .github-button {
             display: inline-block;
             background: #38bdf8;
             color: #101827;
             text-decoration: none;
             font-weight: bold;
             padding: 11px 20px;
+            border: none;
             border-radius: 7px;
-            margin-top: 10px;
-            transition: 0.2s;
+            cursor: pointer;
+            margin: 8px 5px 8px 0;
         }
 
-        .github-button:hover {
+        .calculator button:hover, .github-button:hover {
             background: #7dd3fc;
-            transform: translateY(-2px);
+        }
+
+        .secondary {
+            background: #304158 !important;
+            color: white !important;
+        }
+
+        #message {
+            margin-top: 12px;
+            color: #fca5a5;
+        }
+
+        #result {
+            display: none;
+            margin-top: 20px;
+            padding: 20px;
+            background: #102b40;
+            border-radius: 9px;
+            border: 1px solid #38bdf8;
+        }
+
+        #result h3 {
+            color: #38bdf8;
+            margin-bottom: 8px;
         }
 
         footer {
@@ -259,7 +293,7 @@
     <header>
         <div class="logo">Sushant.</div>
         <a href="https://sushant0101n-gif.github.io/portfolio/react-portfolio/dist/">
-            My Portfolio →
+            My Portfolio
         </a>
     </header>
 
@@ -281,8 +315,8 @@
             </div>
 
             <div class="info-card">
-                <small>STUDENT RECORDS</small>
-                <strong>5 Students</strong>
+                <small>SUBJECTS</small>
+                <strong>3 Scores per Student</strong>
             </div>
 
             <div class="info-card">
@@ -291,13 +325,83 @@
             </div>
         </div>
 
+        <!-- Interactive Calculator -->
+        <section class="section calculator">
+            <h2>Try the Grade Calculator</h2>
+            <p>
+                Enter a student's name and three subject scores.
+                The calculator will automatically calculate the average
+                and assign a letter grade.
+            </p>
+
+            <form id="gradeForm">
+                <label for="studentName">Student Name</label>
+                <input type="text" id="studentName"
+                       placeholder="Enter student name" required>
+
+                <label for="score1">Subject 1 Score (0–100)</label>
+                <input type="number" id="score1"
+                       min="0" max="100" step="any"
+                       placeholder="Enter score" required>
+
+                <label for="score2">Subject 2 Score (0–100)</label>
+                <input type="number" id="score2"
+                       min="0" max="100" step="any"
+                       placeholder="Enter score" required>
+
+                <label for="score3">Subject 3 Score (0–100)</label>
+                <input type="number" id="score3"
+                       min="0" max="100" step="any"
+                       placeholder="Enter score" required>
+
+                <button type="submit">Calculate Grade</button>
+                <button type="reset" class="secondary">Clear</button>
+            </form>
+
+            <p id="message"></p>
+
+            <div id="result">
+                <h3>Calculation Result</h3>
+                <p id="resultName"></p>
+                <p id="resultAverage"></p>
+                <p id="resultGrade"></p>
+            </div>
+        </section>
+
+        <!-- Student Results Table -->
+        <section class="section">
+            <h2>Student Results</h2>
+            <p>Results calculated during this visit appear below.</p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Student Name</th>
+                        <th>Average</th>
+                        <th>Grade</th>
+                    </tr>
+                </thead>
+                <tbody id="resultsTable">
+                    <tr>
+                        <td colspan="3">No new calculations yet.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <button type="button" class="calculator secondary"
+                    id="clearResults">
+                Clear Results
+            </button>
+        </section>
+
         <section class="section">
             <h2>Project Overview</h2>
             <p>
                 In this project, I created a Student Grade Calculator using
-                Node.js. The program reads student information from a JSON
-                file, calculates the average score of each student, assigns
-                a grade, and saves the results into another JSON file.
+                Node.js. The original program reads student information
+                from a JSON file, calculates the average score of each
+                student, assigns a grade, and saves the results into
+                another JSON file.
             </p>
 
             <div class="note">
@@ -310,9 +414,8 @@
         <section class="section">
             <h2><span class="step">01.</span> Student Data</h2>
             <p>
-                First, I created <strong>students.json</strong> to store
-                the names and scores of five students. Each student has
-                three subject scores.
+                I created students.json to store names and scores
+                for five students.
             </p>
 
             <pre><code>[
@@ -342,9 +445,8 @@
         <section class="section">
             <h2><span class="step">02.</span> Read the JSON File</h2>
             <p>
-                I used the Node.js File System module to read the
-                student data. JSON.parse() converts the JSON text
-                into JavaScript objects.
+                The Node.js File System module reads the student data.
+                JSON.parse() converts JSON text into JavaScript objects.
             </p>
 
             <pre><code>const fs = require('fs');
@@ -356,47 +458,37 @@ const students = JSON.parse(data);</code></pre>
         <section class="section">
             <h2><span class="step">03.</span> Calculate Average and Grade</h2>
             <p>
-                I used <strong>map()</strong> to process each student
-                and <strong>reduce()</strong> to calculate the total
-                score. Then I used if-else conditions to assign a grade.
+                I used map() to process each student and reduce()
+                to calculate the total score. Then I used if-else
+                conditions to assign a grade.
             </p>
 
-            <pre><code>const results = students.map(student => {
-    const total = student.scores.reduce(
-        (sum, score) => sum + score, 0
-    );
+            <pre><code>const total = student.scores.reduce(
+    (sum, score) => sum + score, 0
+);
 
-    const average = total / student.scores.length;
+const average = total / student.scores.length;
 
-    let grade;
+let grade;
 
-    if (average >= 90) {
-        grade = 'A';
-    } else if (average >= 80) {
-        grade = 'B';
-    } else if (average >= 70) {
-        grade = 'C';
-    } else if (average >= 60) {
-        grade = 'D';
-    } else {
-        grade = 'F';
-    }
-
-    return {
-        name: student.name,
-        average: average.toFixed(2),
-        grade: grade
-    };
-});</code></pre>
+if (average >= 90) {
+    grade = 'A';
+} else if (average >= 80) {
+    grade = 'B';
+} else if (average >= 70) {
+    grade = 'C';
+} else if (average >= 60) {
+    grade = 'D';
+} else {
+    grade = 'F';
+}</code></pre>
         </section>
 
         <section class="section">
             <h2><span class="step">04.</span> Save the Results</h2>
             <p>
-                After calculating the grades, I used writeFileSync()
-                to save the results in <strong>grades.json</strong>.
-                I also used console.table() to display the results
-                in the terminal.
+                The original Node.js program uses writeFileSync()
+                to save results in grades.json.
             </p>
 
             <pre><code>fs.writeFileSync(
@@ -404,31 +496,14 @@ const students = JSON.parse(data);</code></pre>
     JSON.stringify(results, null, 2)
 );
 
-console.table(results);
-
-console.log('Results saved to grades.json!');</code></pre>
+console.table(results);</code></pre>
         </section>
 
         <section class="section">
-            <h2><span class="step">05.</span> Run the Program</h2>
+            <h2>Original Node.js Results</h2>
             <p>
-                I ran the JavaScript program using Node.js from the
-                terminal with the following command:
-            </p>
-
-            <pre><code>node grades.js</code></pre>
-
-            <div class="note">
-                The program processes the student data and creates
-                a new file named <strong>grades.json</strong>.
-            </div>
-        </section>
-
-        <section class="section">
-            <h2>Final Results</h2>
-            <p>
-                The program successfully calculated the average scores
-                and assigned grades to all five students.
+                These are the results generated by the original
+                Node.js program using the five sample students.
             </p>
 
             <table>
@@ -439,41 +514,14 @@ console.log('Results saved to grades.json!');</code></pre>
                         <th>Grade</th>
                     </tr>
                 </thead>
-
                 <tbody>
-                    <tr>
-                        <td>Mahendra Acharya</td>
-                        <td>85.00</td>
-                        <td class="grade">B</td>
-                    </tr>
-                    <tr>
-                        <td>Asiwin Khanal</td>
-                        <td>93.33</td>
-                        <td class="grade">A</td>
-                    </tr>
-                    <tr>
-                        <td>Saiman Silwal</td>
-                        <td>71.67</td>
-                        <td class="grade">C</td>
-                    </tr>
-                    <tr>
-                        <td>Aayush Panday</td>
-                        <td>58.33</td>
-                        <td class="grade">F</td>
-                    </tr>
-                    <tr>
-                        <td>Sushant Neupane</td>
-                        <td>90.67</td>
-                        <td class="grade">A</td>
-                    </tr>
+                    <tr><td>Mahendra Acharya</td><td>85.00</td><td class="grade">B</td></tr>
+                    <tr><td>Asiwin Khanal</td><td>93.33</td><td class="grade">A</td></tr>
+                    <tr><td>Saiman Silwal</td><td>71.67</td><td class="grade">C</td></tr>
+                    <tr><td>Aayush Panday</td><td>58.33</td><td class="grade">F</td></tr>
+                    <tr><td>Sushant Neupane</td><td>90.67</td><td class="grade">A</td></tr>
                 </tbody>
             </table>
-
-            <div class="note">
-                <strong class="highlight">Result:</strong>
-                All five student records were processed successfully,
-                and the results were saved to grades.json.
-            </div>
         </section>
 
         <section class="section">
@@ -484,31 +532,141 @@ console.log('Results saved to grades.json!');</code></pre>
                 <li>How to use map() and reduce() with arrays.</li>
                 <li>How to calculate averages using JavaScript.</li>
                 <li>How to assign grades using if-else conditions.</li>
-                <li>How to save the results into a JSON file.</li>
+                <li>How to create an interactive form using JavaScript.</li>
             </ul>
         </section>
 
         <section class="section">
             <h2>Project Files</h2>
             <ul>
-                <li><strong>students.json</strong> — Original student data</li>
-                <li><strong>grades.js</strong> — Grade calculation program</li>
-                <li><strong>grades.json</strong> — Generated results</li>
-                <li><strong>index.html</strong> — Project documentation</li>
+                <li>students.json — Original student data</li>
+                <li>grades.js — Node.js grade calculation program</li>
+                <li>grades.json — Generated results</li>
+                <li>index.html — Project documentation and web calculator</li>
             </ul>
 
             <a class="github-button"
                href="https://github.com/sushant0101n-gif/web-programming-202537254-/tree/main/week14_2/student-grade-calculator"
                target="_blank">
-                View Source Code on GitHub →
+                View Source Code on GitHub
             </a>
         </section>
 
     </main>
 
     <footer>
-        <p>Designed by Sushant Neupane · Web Programming · Week 14_2</p>
+        Designed by Sushant Neupane · Web Programming · Week 14_2
     </footer>
+
+    <script>
+        const gradeForm = document.getElementById('gradeForm');
+        const resultsTable = document.getElementById('resultsTable');
+        const message = document.getElementById('message');
+        const result = document.getElementById('result');
+
+        let results = [];
+
+        function calculateGrade(average) {
+            if (average >= 90) {
+                return 'A';
+            } else if (average >= 80) {
+                return 'B';
+            } else if (average >= 70) {
+                return 'C';
+            } else if (average >= 60) {
+                return 'D';
+            } else {
+                return 'F';
+            }
+        }
+
+        gradeForm.addEventListener('submit', function(event) {
+            event.preventDefault();
+
+            const name = document.getElementById('studentName').value.trim();
+
+            const score1 = Number(document.getElementById('score1').value);
+            const score2 = Number(document.getElementById('score2').value);
+            const score3 = Number(document.getElementById('score3').value);
+
+            if (name === '') {
+                message.textContent = 'Please enter a student name.';
+                return;
+            }
+
+            if (
+                score1 < 0 || score1 > 100 ||
+                score2 < 0 || score2 > 100 ||
+                score3 < 0 || score3 > 100
+            ) {
+                message.textContent = 'Scores must be between 0 and 100.';
+                return;
+            }
+
+            const total = score1 + score2 + score3;
+            const average = total / 3;
+            const grade = calculateGrade(average);
+
+            const student = {
+                name: name,
+                average: average.toFixed(2),
+                grade: grade
+            };
+
+            results.push(student);
+
+            document.getElementById('resultName').textContent =
+                'Student: ' + student.name;
+
+            document.getElementById('resultAverage').textContent =
+                'Average: ' + student.average;
+
+            document.getElementById('resultGrade').textContent =
+                'Grade: ' + student.grade;
+
+            result.style.display = 'block';
+            message.textContent = '';
+
+            displayResults();
+        });
+
+        function displayResults() {
+            resultsTable.innerHTML = '';
+
+            results.forEach(function(student) {
+                const row = document.createElement('tr');
+
+                const nameCell = document.createElement('td');
+                nameCell.textContent = student.name;
+
+                const averageCell = document.createElement('td');
+                averageCell.textContent = student.average;
+
+                const gradeCell = document.createElement('td');
+                gradeCell.textContent = student.grade;
+                gradeCell.className = 'grade';
+
+                row.appendChild(nameCell);
+                row.appendChild(averageCell);
+                row.appendChild(gradeCell);
+
+                resultsTable.appendChild(row);
+            });
+        }
+
+        document.getElementById('clearResults').addEventListener('click', function() {
+            results = [];
+            resultsTable.innerHTML =
+                '<tr><td colspan="3">No new calculations yet.</td></tr>';
+            result.style.display = 'none';
+            message.textContent = '';
+        });
+
+        gradeForm.addEventListener('reset', function() {
+            message.textContent = '';
+            result.style.display = 'none';
+        });
+    </script>
 
 </body>
 </html>
