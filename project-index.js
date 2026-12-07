@@ -152,14 +152,15 @@
 
   },
 
-  {
+ {
     week: 14,
     title: "Week 14 · Part 2",
     code: "14B",
     files: [
-     ["Student Grade Calculator", "week14_2/student-grade-calculator/index.html"]
+        ["Node.js Server", "week14_2/node-server/index.html"],
+        ["Student Grade Calculator", "week14_2/student-grade-calculator/index.html"]
     ]
-  },
+},
 
   // Separate personal projects section
 
