@@ -1,0 +1,514 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Grade Calculator | Sushant Neupane</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #101827;
+            color: #e5eaf3;
+            line-height: 1.7;
+        }
+
+        header {
+            background: #101827;
+            border-bottom: 1px solid #26364d;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: #38bdf8;
+            font-size: 23px;
+            font-weight: bold;
+        }
+
+        header a {
+            color: #dce6f5;
+            text-decoration: none;
+        }
+
+        header a:hover {
+            color: #38bdf8;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 65px 20px 55px;
+            background: #111c2e;
+            border-bottom: 1px solid #26364d;
+        }
+
+        .tag {
+            display: inline-block;
+            color: #38bdf8;
+            border: 1px solid #38bdf8;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 13px;
+            margin-bottom: 18px;
+        }
+
+        .hero h1 {
+            font-size: 38px;
+            color: white;
+            margin-bottom: 10px;
+        }
+
+        .hero h1 span {
+            color: #38bdf8;
+        }
+
+        .hero p {
+            color: #aebbd0;
+            max-width: 650px;
+            margin: auto;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 0 22px;
+        }
+
+        .overview {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-bottom: 28px;
+        }
+
+        .info-card {
+            background: #17243a;
+            border: 1px solid #293b55;
+            padding: 20px;
+            border-radius: 12px;
+        }
+
+        .info-card small {
+            display: block;
+            color: #91a2ba;
+            margin-bottom: 6px;
+        }
+
+        .info-card strong {
+            color: #38bdf8;
+            font-size: 17px;
+        }
+
+        .section {
+            background: #17243a;
+            border: 1px solid #293b55;
+            border-radius: 12px;
+            padding: 27px;
+            margin-bottom: 23px;
+        }
+
+        .section h2 {
+            color: #38bdf8;
+            font-size: 22px;
+            margin-bottom: 14px;
+        }
+
+        .section p {
+            color: #c4cfdf;
+            margin-bottom: 14px;
+        }
+
+        .step {
+            color: #38bdf8;
+            margin-right: 8px;
+        }
+
+        pre {
+            background: #0b1220;
+            border: 1px solid #293b55;
+            border-radius: 9px;
+            padding: 20px;
+            overflow-x: auto;
+            margin-top: 15px;
+            color: #dce9f8;
+            font-size: 13px;
+            line-height: 1.65;
+        }
+
+        code {
+            font-family: Consolas, monospace;
+        }
+
+        .highlight {
+            color: #38bdf8;
+            font-weight: bold;
+        }
+
+        .note {
+            background: #102b40;
+            border-left: 3px solid #38bdf8;
+            padding: 15px;
+            border-radius: 5px;
+            color: #d5e7f7;
+            margin-top: 15px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 18px;
+        }
+
+        th, td {
+            text-align: left;
+            padding: 13px;
+            border-bottom: 1px solid #304158;
+        }
+
+        th {
+            color: #38bdf8;
+            background: #111c2e;
+        }
+
+        td {
+            color: #dce6f5;
+        }
+
+        tr:hover {
+            background: #1d304b;
+        }
+
+        .grade {
+            color: #38bdf8;
+            font-weight: bold;
+        }
+
+        ul {
+            padding-left: 22px;
+            color: #c4cfdf;
+        }
+
+        li {
+            margin-bottom: 9px;
+        }
+
+        .github-button {
+            display: inline-block;
+            background: #38bdf8;
+            color: #101827;
+            text-decoration: none;
+            font-weight: bold;
+            padding: 11px 20px;
+            border-radius: 7px;
+            margin-top: 10px;
+            transition: 0.2s;
+        }
+
+        .github-button:hover {
+            background: #7dd3fc;
+            transform: translateY(-2px);
+        }
+
+        footer {
+            text-align: center;
+            padding: 28px 15px;
+            color: #8192aa;
+            border-top: 1px solid #26364d;
+            font-size: 14px;
+        }
+
+        @media (max-width: 650px) {
+            header {
+                padding: 18px 5%;
+            }
+
+            .hero h1 {
+                font-size: 29px;
+            }
+
+            .overview {
+                grid-template-columns: 1fr;
+            }
+
+            .section {
+                padding: 20px;
+            }
+
+            table {
+                font-size: 13px;
+            }
+
+            th, td {
+                padding: 9px 6px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">Sushant.</div>
+        <a href="https://sushant0101n-gif.github.io/portfolio/react-portfolio/dist/">
+            My Portfolio →
+        </a>
+    </header>
+
+    <section class="hero">
+        <span class="tag">WEB PROGRAMMING · WEEK 14_2</span>
+        <h1>Student <span>Grade Calculator</span></h1>
+        <p>
+            A Node.js practice project using JSON files, the File System
+            module, array methods, and conditional statements.
+        </p>
+    </section>
+
+    <main class="container">
+
+        <div class="overview">
+            <div class="info-card">
+                <small>PROJECT TYPE</small>
+                <strong>Node.js Practice</strong>
+            </div>
+
+            <div class="info-card">
+                <small>STUDENT RECORDS</small>
+                <strong>5 Students</strong>
+            </div>
+
+            <div class="info-card">
+                <small>MAIN CONCEPTS</small>
+                <strong>JSON & File System</strong>
+            </div>
+        </div>
+
+        <section class="section">
+            <h2>Project Overview</h2>
+            <p>
+                In this project, I created a Student Grade Calculator using
+                Node.js. The program reads student information from a JSON
+                file, calculates the average score of each student, assigns
+                a grade, and saves the results into another JSON file.
+            </p>
+
+            <div class="note">
+                <strong class="highlight">Objective:</strong>
+                Practice file handling, JSON data, array methods,
+                and basic JavaScript calculations.
+            </div>
+        </section>
+
+        <section class="section">
+            <h2><span class="step">01.</span> Student Data</h2>
+            <p>
+                First, I created <strong>students.json</strong> to store
+                the names and scores of five students. Each student has
+                three subject scores.
+            </p>
+
+            <pre><code>[
+  {
+    "name": "Mahendra Acharya",
+    "scores": [85, 92, 78]
+  },
+  {
+    "name": "Asiwin Khanal",
+    "scores": [95, 88, 97]
+  },
+  {
+    "name": "Saiman Silwal",
+    "scores": [72, 68, 75]
+  },
+  {
+    "name": "Aayush Panday",
+    "scores": [55, 62, 58]
+  },
+  {
+    "name": "Sushant Neupane",
+    "scores": [90, 94, 88]
+  }
+]</code></pre>
+        </section>
+
+        <section class="section">
+            <h2><span class="step">02.</span> Read the JSON File</h2>
+            <p>
+                I used the Node.js File System module to read the
+                student data. JSON.parse() converts the JSON text
+                into JavaScript objects.
+            </p>
+
+            <pre><code>const fs = require('fs');
+
+const data = fs.readFileSync('students.json', 'utf8');
+const students = JSON.parse(data);</code></pre>
+        </section>
+
+        <section class="section">
+            <h2><span class="step">03.</span> Calculate Average and Grade</h2>
+            <p>
+                I used <strong>map()</strong> to process each student
+                and <strong>reduce()</strong> to calculate the total
+                score. Then I used if-else conditions to assign a grade.
+            </p>
+
+            <pre><code>const results = students.map(student => {
+    const total = student.scores.reduce(
+        (sum, score) => sum + score, 0
+    );
+
+    const average = total / student.scores.length;
+
+    let grade;
+
+    if (average >= 90) {
+        grade = 'A';
+    } else if (average >= 80) {
+        grade = 'B';
+    } else if (average >= 70) {
+        grade = 'C';
+    } else if (average >= 60) {
+        grade = 'D';
+    } else {
+        grade = 'F';
+    }
+
+    return {
+        name: student.name,
+        average: average.toFixed(2),
+        grade: grade
+    };
+});</code></pre>
+        </section>
+
+        <section class="section">
+            <h2><span class="step">04.</span> Save the Results</h2>
+            <p>
+                After calculating the grades, I used writeFileSync()
+                to save the results in <strong>grades.json</strong>.
+                I also used console.table() to display the results
+                in the terminal.
+            </p>
+
+            <pre><code>fs.writeFileSync(
+    'grades.json',
+    JSON.stringify(results, null, 2)
+);
+
+console.table(results);
+
+console.log('Results saved to grades.json!');</code></pre>
+        </section>
+
+        <section class="section">
+            <h2><span class="step">05.</span> Run the Program</h2>
+            <p>
+                I ran the JavaScript program using Node.js from the
+                terminal with the following command:
+            </p>
+
+            <pre><code>node grades.js</code></pre>
+
+            <div class="note">
+                The program processes the student data and creates
+                a new file named <strong>grades.json</strong>.
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Final Results</h2>
+            <p>
+                The program successfully calculated the average scores
+                and assigned grades to all five students.
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Student Name</th>
+                        <th>Average</th>
+                        <th>Grade</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>Mahendra Acharya</td>
+                        <td>85.00</td>
+                        <td class="grade">B</td>
+                    </tr>
+                    <tr>
+                        <td>Asiwin Khanal</td>
+                        <td>93.33</td>
+                        <td class="grade">A</td>
+                    </tr>
+                    <tr>
+                        <td>Saiman Silwal</td>
+                        <td>71.67</td>
+                        <td class="grade">C</td>
+                    </tr>
+                    <tr>
+                        <td>Aayush Panday</td>
+                        <td>58.33</td>
+                        <td class="grade">F</td>
+                    </tr>
+                    <tr>
+                        <td>Sushant Neupane</td>
+                        <td>90.67</td>
+                        <td class="grade">A</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="note">
+                <strong class="highlight">Result:</strong>
+                All five student records were processed successfully,
+                and the results were saved to grades.json.
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>What I Learned</h2>
+            <ul>
+                <li>How to read and write files using Node.js.</li>
+                <li>How to work with JSON.parse() and JSON.stringify().</li>
+                <li>How to use map() and reduce() with arrays.</li>
+                <li>How to calculate averages using JavaScript.</li>
+                <li>How to assign grades using if-else conditions.</li>
+                <li>How to save the results into a JSON file.</li>
+            </ul>
+        </section>
+
+        <section class="section">
+            <h2>Project Files</h2>
+            <ul>
+                <li><strong>students.json</strong> — Original student data</li>
+                <li><strong>grades.js</strong> — Grade calculation program</li>
+                <li><strong>grades.json</strong> — Generated results</li>
+                <li><strong>index.html</strong> — Project documentation</li>
+            </ul>
+
+            <a class="github-button"
+               href="https://github.com/sushant0101n-gif/web-programming-202537254-/tree/main/week14_2/student-grade-calculator"
+               target="_blank">
+                View Source Code on GitHub →
+            </a>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Designed by Sushant Neupane · Web Programming · Week 14_2</p>
+    </footer>
+
+</body>
+</html>
