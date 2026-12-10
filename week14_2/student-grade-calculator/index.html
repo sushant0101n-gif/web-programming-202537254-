@@ -371,7 +371,10 @@
         <!-- Student Results Table -->
         <section class="section">
             <h2>Student Results</h2>
-            <p>Results calculated during this visit appear below.</p>
+            <p>
+                Original student results and newly calculated results
+                appear below.
+            </p>
 
             <table>
                 <thead>
@@ -383,7 +386,7 @@
                 </thead>
                 <tbody id="resultsTable">
                     <tr>
-                        <td colspan="3">No new calculations yet.</td>
+                        <td colspan="3">Loading student results...</td>
                     </tr>
                 </tbody>
             </table>
@@ -471,7 +474,9 @@ const average = total / student.scores.length;
 
 let grade;
 
-if (average >= 90) {
+if (average >= 95) {
+    grade = 'A+';
+} else if (average >= 90) {
     grade = 'A';
 } else if (average >= 80) {
     grade = 'B';
@@ -547,7 +552,7 @@ console.table(results);</code></pre>
 
             <a class="github-button"
                href="https://github.com/sushant0101n-gif/web-programming-202537254-/tree/main/week14_2/student-grade-calculator"
-               target="_blank">
+               target="_blank" rel="noopener noreferrer">
                 View Source Code on GitHub
             </a>
         </section>
@@ -564,10 +569,20 @@ console.table(results);</code></pre>
         const message = document.getElementById('message');
         const result = document.getElementById('result');
 
-        let results = [];
+        // Original five students
+        let results = [
+            { name: 'Mahendra Acharya', average: '85.00', grade: 'B' },
+            { name: 'Asiwin Khanal', average: '93.33', grade: 'A' },
+            { name: 'Saiman Silwal', average: '71.67', grade: 'C' },
+            { name: 'Aayush Panday', average: '58.33', grade: 'F' },
+            { name: 'Sushant Neupane', average: '90.67', grade: 'A' }
+        ];
 
+        // Calculate grade
         function calculateGrade(average) {
-            if (average >= 90) {
+            if (average >= 95) {
+                return 'A+';
+            } else if (average >= 90) {
                 return 'A';
             } else if (average >= 80) {
                 return 'B';
@@ -580,6 +595,7 @@ console.table(results);</code></pre>
             }
         }
 
+        // Calculate a new student's grade
         gradeForm.addEventListener('submit', function(event) {
             event.preventDefault();
 
@@ -630,8 +646,15 @@ console.table(results);</code></pre>
             displayResults();
         });
 
+        // Display all student results
         function displayResults() {
             resultsTable.innerHTML = '';
+
+            if (results.length === 0) {
+                resultsTable.innerHTML =
+                    '<tr><td colspan="3">No results available.</td></tr>';
+                return;
+            }
 
             results.forEach(function(student) {
                 const row = document.createElement('tr');
@@ -654,18 +677,24 @@ console.table(results);</code></pre>
             });
         }
 
+        // Clear all results
         document.getElementById('clearResults').addEventListener('click', function() {
             results = [];
-            resultsTable.innerHTML =
-                '<tr><td colspan="3">No new calculations yet.</td></tr>';
+
+            displayResults();
+
             result.style.display = 'none';
             message.textContent = '';
         });
 
+        // Clear form fields and messages
         gradeForm.addEventListener('reset', function() {
             message.textContent = '';
             result.style.display = 'none';
         });
+
+        // Show the original five students when the page loads
+        displayResults();
     </script>
 
 </body>
